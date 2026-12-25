@@ -14,6 +14,20 @@ Windows 10 / 11 · PowerShell 5.1 · macOS · Python 3.11+ · Русский / E
 
 ---
 
+## How much does a Claude Code or Codex request cost?
+
+[Compare public rates](https://workerhub.cc/?utm_source=github&utm_medium=readme&utm_campaign=connect_en#models) · [See the setup guide](https://workerhub.cc/claude-code-codex?utm_source=github&utm_medium=readme&utm_campaign=connect_en) · [Create an account](https://workerhub.cc/register?utm_source=github&utm_medium=readme&utm_campaign=connect_en)
+
+Try a small request in the browser before changing local settings. Fund your balance (for example, 100 RUB via SBP), ask a short question and check the charge in History. Connect uses your **WORKERHUB** key, not a key from another service.
+
+To estimate costs before funding, run [estimate.py](estimate.py) from this directory with Python 3.11+. Pass the input and output token counts:
+
+```sh
+python estimate.py 20000 2000
+```
+
+The script fetches only the [public rates](https://workerhub.cc/worker-api/v1/prices). No key or model call is needed. For one uncached request, it calculates `(input × input rate + output × output rate) / 1,000,000` and applies the public model discount. An agent task can involve several requests. Personal discounts and model limits are not included.
+
 ## Get started
 
 1. Download the setup file for your system. Your chosen app must already be installed.
